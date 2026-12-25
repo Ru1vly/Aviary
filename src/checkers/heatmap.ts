@@ -385,7 +385,12 @@ export class HeatmapChecker extends BaseChecker {
             selector: `${el.tagName.toLowerCase()}:nth-of-type(${i + 1})`,
             score: Math.min(score, 100),
             zone: rect.top < viewportHeight * 0.6 ? 'hero-area' : 'below-fold',
-            bounds: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+            bounds: {
+              top: rect.top + window.scrollY,
+              left: rect.left + window.scrollX,
+              width: rect.width,
+              height: rect.height,
+            },
           });
         });
 
@@ -410,7 +415,12 @@ export class HeatmapChecker extends BaseChecker {
             selector: `img:nth-of-type(${i + 1})`,
             score: Math.min(score, 100),
             zone: rect.top < viewportHeight ? 'above-fold' : 'below-fold',
-            bounds: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+            bounds: {
+              top: rect.top + window.scrollY,
+              left: rect.left + window.scrollX,
+              width: rect.width,
+              height: rect.height,
+            },
           });
         });
 
@@ -438,7 +448,12 @@ export class HeatmapChecker extends BaseChecker {
               selector: `cta:nth-of-type(${i + 1})`,
               score: Math.min(score, 100),
               zone: rect.top < viewportHeight ? 'above-fold' : 'below-fold',
-              bounds: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+              bounds: {
+                top: rect.top + window.scrollY,
+                left: rect.left + window.scrollX,
+                width: rect.width,
+                height: rect.height,
+              },
             });
           });
 
@@ -728,7 +743,12 @@ export class HeatmapChecker extends BaseChecker {
           attentionZones.push({
             selector: `${el.tagName.toLowerCase()}:nth-child(${i + 1})`,
             score: rect.top < viewportHeight ? 80 : 50,
-            bounds: { top: rect.top, left: rect.left, width: rect.width, height: rect.height },
+            bounds: {
+              top: rect.top + window.scrollY,
+              left: rect.left + window.scrollX,
+              width: rect.width,
+              height: rect.height,
+            },
           });
         }
       });

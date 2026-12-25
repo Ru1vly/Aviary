@@ -97,6 +97,22 @@ describe('HeatmapChecker', () => {
     expect(byName(results, 'attention-zones-strong').passed).toBe(true);
   });
 
+  it('stores attention-zone bounds in document coordinates when the page is scrolled', async () => {
+    const results = await checkerFor({
+      html: '<h1>Scrolled heading</h1>',
+      geometry: [{ selector: 'h1', rect: { top: 75, left: 30, width: 400, height: 60 } }],
+      prepare: (_doc, win) => {
+        Object.defineProperty(win, 'scrollY', { value: 900, configurable: true });
+        Object.defineProperty(win, 'scrollX', { value: 20, configurable: true });
+      },
+    }).checkAll();
+
+    const elements = byName(results, 'attention-zones-strong').details?.allAttentionElements as {
+      bounds: { top: number; left: number };
+    }[];
+    expect(elements[0]?.bounds).toMatchObject({ top: 975, left: 50 });
+  });
+
   it('flags weak attention zones with no prominent above-fold elements', async () => {
     const results = await checkerFor({ html: '<p>plain text, no headings</p>' }).checkAll();
     expect(byName(results, 'attention-zones-strong').passed).toBe(false);
